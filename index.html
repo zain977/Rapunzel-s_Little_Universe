@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f8e9ed">
-<title>index · A Thousand Years ♡</title>
+<title>Dear Rapunzel ♡</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700&display=swap');
 :root{--rose:#bd7188;--deep:#8f405b;--ink:#704b59;--cream:#fff9f7;--pink:#f8e8ed}
@@ -32,14 +32,10 @@ input:focus{border-color:#c78399;box-shadow:0 0 0 4px #eacbd533}
 .panel h2{font-family:'Amiri',serif;color:#a95772;font-weight:400;text-align:center;font-size:30px;margin:0 0 12px}
 .letter{font-family:'Amiri',serif;font-size:clamp(19px,4vw,23px);line-height:2.15;color:#76515e;white-space:pre-line;text-align:right}
 .signature{text-align:left;font-family:'Amiri',serif;color:#b05d79;font-size:23px;margin-top:16px}
-.music{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
-.music small{color:#a77b89}
-.music button{background:#f3dce4;color:#98546b;box-shadow:none}
 .footer{text-align:center;padding:30px 10px 10px;color:#b27a8c;font-family:'Amiri',serif;font-size:23px}
 .petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
 .petal{position:absolute;top:-40px;color:#d58da2;opacity:.65;animation:fall linear infinite}
 @keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(620deg);opacity:.05}}
-.sparkle{color:#c57b92}
 .hidden{display:none!important}
 @media(max-width:520px){.card{padding:28px 20px}.panel{padding:22px 18px}.letter{line-height:2}}
 </style>
@@ -79,33 +75,28 @@ input:focus{border-color:#c78399;box-shadow:0 0 0 4px #eacbd533}
   </section>
 
   <section class="panel">
-    <h2>🎵 A Thousand Years</h2>
-    <p class="subtitle" style="font-size:17px;text-align:center">خلي الأغنية تكمل… واللحظة دي تبقى لينا.</p>
-    <div class="music">
-      <button class="btn" id="musicToggle">تشغيل الموسيقى ▶</button>
-      <small id="musicState">A Thousand Years · جاهزة من الثانية 18 ♡</small>
-    </div>
-    <!-- ضع ملف الصوت بجانب index.html باسم A_Thousand_Years.mp3 أو استبدل src برابط/Base64 كامل -->
-    <audio id="song" preload="auto">
-      <source src="A_Thousand_Years.mp3" type="audio/mpeg">
-    </audio>
+    <h2>رسالتي ليكي ♡</h2>
+    <div class="letter">حبيت اعمل حاجه مختلفه شويه يمكن اول مره افكر فيها كده بس قولت نجرب حاجه جديده سوي❤️
+
+عدي سنه وشهر واحنا سوي ياروح قلبي و انتي عارفه كويس انا بحبك قد ايه و لو شرحت كتير مش هعرف اوصف حبي ليكي عامل ازاي انتي اجمل هدية جتلي في الدنيا و اكتر حاجه شاغله بالي🫂
+
+اتمني انك تقدري تفهميني و تسمعي كلامي و تقدري وجودي وانتي عارفه اني مش بقدر ازعلك علشان انتي روحي ياملك و اكتر من كده بكتير كمان انا بعشقك و مش عايز ازعل منك علشان انا بحبك يا ريبونزل💞
+
+ربنا يخليكي ليا و ميحرمنيش من وجودك وتفضلي قرفاني في عيشتي اكتر و اكتر يا ام عيالي💕</div>
+    <div class="signature">من قلبي… ليكي إنتِ ❤️</div>
   </section>
 
-  <footer class="footer">A Thousand Years · Forever ♡</footer>
+  <footer class="footer">Forever Yours ♡</footer>
 </main>
 
 <script>
-const PASSWORDS = ['2411', 'rapunzel', 'forever']; // غيّر كلمات السر حسب رغبتك
-const START_SECOND = 18;
+const PASSWORDS = ['2411', 'rapunzel', 'forever'];
 
 const gate = document.getElementById('gate');
 const gift = document.getElementById('gift');
 const input = document.getElementById('password');
 const unlock = document.getElementById('unlock');
 const errorEl = document.getElementById('error');
-const song = document.getElementById('song');
-const musicToggle = document.getElementById('musicToggle');
-const musicState = document.getElementById('musicState');
 
 function spawnPetals(){
   const wrap = document.getElementById('petals');
@@ -123,44 +114,16 @@ function spawnPetals(){
   }
 }
 
-async function playFromStart(){
-  try{
-    if(song.readyState >= 1 && song.duration > START_SECOND && song.currentTime < START_SECOND){
-      song.currentTime = START_SECOND;
-    }
-    await song.play();
-    musicToggle.textContent = 'إيقاف الموسيقى ⏸';
-    musicState.textContent = 'A Thousand Years · شغالة من الثانية 18 ♡';
-  }catch{
-    musicToggle.textContent = 'تشغيل الموسيقى ▶';
-    musicState.textContent = 'اضغطي تشغيل لبدء A Thousand Years ♡';
-  }
-}
-
 function tryUnlock(){
   const val = input.value.trim().toLowerCase();
   if(PASSWORDS.includes(val)){
     errorEl.textContent = '';
     gate.classList.add('hidden');
     gift.style.display = 'block';
-    song.addEventListener('loadedmetadata', () => {
-      if(song.duration > START_SECOND) song.currentTime = START_SECOND;
-    }, {once:true});
-    playFromStart();
   }else{
     errorEl.textContent = 'كلمة السر غير صحيحة، حاولي مرة تانية ♡';
   }
 }
-
-musicToggle.addEventListener('click', async () => {
-  if(song.paused){
-    await playFromStart();
-  }else{
-    song.pause();
-    musicToggle.textContent = 'تشغيل الموسيقى ▶';
-    musicState.textContent = 'A Thousand Years · متوقفة مؤقتًا ♡';
-  }
-});
 
 unlock.addEventListener('click', tryUnlock);
 input.addEventListener('keydown', e => { if(e.key === 'Enter') tryUnlock(); });
